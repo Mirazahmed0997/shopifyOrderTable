@@ -17,6 +17,7 @@ import HomePage from "@/pages/Home/HomePage";
 import TourDetails from "@/pages/Tours/TourDetails";
 import AllTours from "@/pages/Tours/AllTous";
 import Bookings from "@/pages/User/Bookings";
+import OrdersTable from "@/pages/Admin/OrdersTable.tsx/OrdersTable";
 
 export const router = createBrowserRouter([
   {
@@ -25,7 +26,7 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        Component: HomePage,
+        Component: OrdersTable,
       },
       
       {
@@ -50,7 +51,7 @@ export const router = createBrowserRouter([
 
   {
     path: "/admin",
-    Component: withAuth(DashboardLayout, role.superAdmin as TRole ),
+    Component: DashboardLayout,
     children: [
         {index:true,element: <Navigate to="/admin/analytics"/>},
         ...generateRoutes(adminSidebarItems)

@@ -3,6 +3,8 @@ import AddTourType from "@/pages/Admin/AddTourType";
 import { ISidebarItem } from "@/types";
 import { lazy } from "react";
 import DivisionTable from "@/pages/Admin/DivisionTable";
+import OrdersTable from "@/pages/Admin/OrdersTable.tsx/OrdersTable";
+import OrderInvoice from "@/pages/Admin/OrdersTable.tsx/Invoices";
 
 
 const Analitics =lazy(()=>import("@/pages/Admin/Analitics"))
@@ -36,6 +38,16 @@ export const adminSidebarItems : ISidebarItem[]=[
             title: "Division Managment",
             url: "/admin/divisionTable",
             component:DivisionTable
+          },       
+          {
+            title: "Order Managment",
+            url: "/admin/orders",
+            component:OrdersTable
+          },       
+          {
+            title: "Invoice",
+            url: "/admin/orders/:id",
+            component:OrderInvoice
           },       
         ],
       },
